@@ -1,0 +1,462 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="CareTakerMasterPage.master.cs" Inherits="CareTakerMasterPage" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caretaker Panel - PetCare</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.4.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1a1a2e;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(252, 92, 125, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(253, 150, 68, 0.3) 0%, transparent 50%);
+            animation: moveGradient 15s ease infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes moveGradient {
+            0%, 100% { opacity: 0.5; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.8; transform: scale(1.1) rotate(5deg); }
+        }
+
+        /* SIDEBAR */
+        #sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(20px);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 0;
+            z-index: 1050;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 5px 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        #sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            #sidebar {
+                transform: translateX(-100%);
+            }
+            #sidebar.open {
+                transform: translateX(0);
+            }
+        }
+
+        #sidebar .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #fc5c7d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            padding: 0 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        /* CARETAKER PHOTO */
+        .caretaker-photo {
+            text-align: center;
+            margin: 1.5rem 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+       /* .caretaker-photo::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #667eea, #fc5c7d);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+            z-index: -1;
+                     
+        }*/
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+        }
+
+        .caretaker-photo img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            object-fit: cover;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .caretaker-photo img:hover {
+            transform: scale(1.05);
+        }
+
+        /* NAVIGATION */
+        #sidebar nav {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 0 1rem;
+            gap: 0.5rem;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.2) transparent;
+        }
+
+        #sidebar nav::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #sidebar nav::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        #sidebar nav::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+        }
+
+        #sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 14px 18px;
+            border-radius: 14px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #sidebar nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.2), rgba(252, 92, 125, 0.2));
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+
+        #sidebar nav a:hover::before,
+        #sidebar nav a.active::before {
+            width: 100%;
+        }
+
+        #sidebar nav a:hover,
+        #sidebar nav a.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        #sidebar nav a i {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        #sidebar nav a:hover i {
+            transform: scale(1.2);
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            left: 280px;
+            right: 0;
+            top: 0;
+            height: 75px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            color: #1a1a2e;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2.5rem;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            z-index: 1040;
+            transition: left 0.4s ease;
+        }
+
+        header .welcome-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        #sidebarToggle {
+            display: none;
+            font-size: 1.8rem;
+            color: #667eea;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        #sidebarToggle:hover {
+            transform: rotate(90deg);
+        }
+
+        /* MAIN */
+        main {
+            margin-left: 280px;
+            padding: 2.5rem;
+            padding-top: 100px;
+            min-height: 100vh;
+            background: transparent;
+            transition: margin-left 0.4s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Content card style */
+        .content-wrapper {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* MOBILE STYLES */
+        @media (max-width: 768px) {
+            main {
+                margin-left: 0;
+                padding: 1.5rem;
+                padding-top: 90px;
+            }
+
+            header {
+                left: 0;
+                padding: 0 1.5rem;
+            }
+
+            header .welcome-text {
+                font-size: 1.1rem;
+            }
+
+            #sidebarToggle {
+                display: inline-flex;
+            }
+
+            #sidebar {
+                width: 280px;
+            }
+        }
+
+        /* Overlay for mobile sidebar */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1040;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            border-radius: 5px;
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- SIDEBAR -->
+        <div id="sidebar">
+            <div class="logo">🐾 PetCare Pro</div>
+
+            <div class="caretaker-photo">
+                <asp:Image ID="imgCaretaker" runat="server" Width="120px" Height="120px"
+                    ImageUrl="~/Uploads/Caretakers/Photo/default.png" />
+            </div>
+
+            <nav>
+                <a href="Caretakerdashboard.aspx" id="navDashboard" runat="server">
+                    <i class="bi bi-grid-fill"></i> Dashboard
+                </a>
+                <a href="EditProfile.aspx" id="navProfile" runat="server">
+                    <i class="bi bi-person-circle"></i> Profile
+                </a>
+                <a href="CareTakerServices.aspx" id="navServices" runat="server">
+                    <i class="bi bi-briefcase-fill"></i> My Services
+                </a>
+                <a href="MyBooking.aspx" id="navBookings" runat="server">
+                    <i class="bi bi-calendar-check-fill"></i> Bookings
+                </a>
+                 <a href="ViewRating.aspx" id="A1" runat="server">
+                    <i class="bi bi-calendar-check-fill"></i> View Rating
+                </a>
+                <a href="ChangePassword.aspx" id="navSettings" runat="server">
+                    <i class="bi bi-gear-fill"></i> Settings
+                </a>
+                <a href="~/Login.aspx" id="navLogout" runat="server" class="logout">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+            </nav>
+        </div>
+
+        <!-- HEADER -->
+        <header>
+            <button id="sidebarToggle" type="button" aria-label="Toggle Sidebar">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="welcome-text">
+                Welcome, <asp:Label ID="lblname" runat="server"></asp:Label>!
+            </div>
+
+            <div></div>
+        </header>
+
+        <!-- MAIN -->
+        <main>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.4.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        (function () {
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.getElementById('sidebarToggle');
+            const overlay = document.getElementById('sidebarOverlay');
+
+            function toggleSidebar() {
+                sidebar.classList.toggle('open');
+                overlay.classList.toggle('active');
+            }
+
+            toggleBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                toggleSidebar();
+            });
+
+            overlay.addEventListener('click', function () {
+                toggleSidebar();
+            });
+
+            // Close sidebar on escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+                    toggleSidebar();
+                }
+            });
+
+            // Set active nav link
+            const currentPath = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('#sidebar nav a');
+
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && href.includes(currentPath)) {
+                    link.classList.add('active');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

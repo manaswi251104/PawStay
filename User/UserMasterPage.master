@@ -1,0 +1,145 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="UserMasterPage.master.cs" Inherits="User_UserMasterPage" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title><asp:ContentPlaceHolder ID="head" runat="server" /></title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        /* ---------------- SIDEBAR -------------------- */
+        #sidebar {
+            position: fixed;
+            top: 56px;  /* below navbar */
+            left: 0;
+            height: 100%;
+            width: 220px;
+            background: #b1dca9;
+            padding: 20px;
+            border-right: 1px solid #b3b39c;
+            overflow-y: auto;
+            transform: translateX(0);
+            transition: transform .3s;
+            z-index: 1500;
+        }
+
+        #sidebar a {
+            display: block;
+            margin: 8px 0;
+            color: #5b4a3c;
+            background: #f1efe4;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        #mainContent {
+            margin-left: 220px;
+            padding: 25px;
+            transition: margin-left .3s;
+            margin-top: 70px;
+        }
+
+        /* Mobile View */
+        @media (max-width: 768px) {
+            #sidebar {
+                transform: translateX(-100%);
+                width: 200px;
+            }
+
+            #sidebar.open {
+                transform: translateX(0);
+            }
+
+            #mainContent {
+                margin-left: 0 !important;
+                padding: 20px;
+            }
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+
+    <form runat="server">
+
+        <!-- ---------------- TOP NAVBAR ---------------- -->
+        <nav class="navbar navbar-dark bg-dark fixed-top">
+            <div class="container-fluid">
+
+                <!-- Sidebar toggle (left) -->
+                <button class="btn btn-outline-light me-2" id="sidebarToggle" type="button">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <span class="navbar-brand">PawStay - User</span>
+
+                <!-- Bootstrap mobile menu -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+<%--                <div class="collapse navbar-collapse" id="topMenu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="EditProfile.aspx">Profile</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../Login.aspx">Logout</a></li>
+                    </ul>
+                </div>--%>
+            </div>
+        </nav>
+
+        <!-- ---------------- SIDEBAR MENU ---------------- -->
+        <div id="sidebar">
+            <div class="text-center mb-3">
+                <asp:Image ID="imgUserPhoto" runat="server" CssClass="user-photo" Width="50px" style="border-radius:50%" />
+                <br />
+                <asp:Label ID="lblOwnerName" runat="server" Font-Bold="true"></asp:Label>
+            </div>
+
+            <a href="UserDashboard.aspx"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+            <a href="EditProfile.aspx"><i class="fa-solid fa-user"></i> Profile</a>
+            <a href="ChatBots.aspx"><i class="fa-solid fa-user"></i> ChatBot</a>
+
+            <a href="add.aspx"><i class="fa-solid fa-paw"></i> Add Pet</a>
+            <a href="EditPet.aspx"><i class="fa-solid fa-dog"></i> My Pets</a>
+<a href="DietPlan.aspx">
+    <i class="fa-solid fa-bowl-food"></i> Diet Plan
+</a>
+            <a href="FindCaretaker.aspx"><i class="fa-solid fa-search-location"></i> Find Caretakers</a>
+            <a href="RateCaretaker.aspx"><i class="fa-solid fa-comments"></i>Rate Caretaker</a>
+            <a href="MyBookings.aspx"><i class="fa-solid fa-list"></i>My Bookings</a>
+<%--           <a href="BookCaretaker.aspx"><i class="fa-solid fa-calendar-check"></i> Book Caretaker</a>--%>
+<%--      <a href="Payment.aspx"><i class="fa-solid fa-wallet"></i> Payments</a>--%>
+       <a href="../Login.aspx" style="background:#ff8d8d;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+
+        <!-- ---------------- PAGE CONTENT ---------------- -->
+        <div id="mainContent">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+
+    </form>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const sideBar = document.getElementById("sidebar");
+        const btn = document.getElementById("sidebarToggle");
+
+        btn.addEventListener("click", () => {
+            sideBar.classList.toggle("open");
+        });
+    </script>
+
+</body>
+</html>
